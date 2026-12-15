@@ -366,13 +366,37 @@ popup.document.write(`
     </table>
 
     <div class="section-title">수리 비용 내역</div>
-    <table>
-      <tr><th>항목</th><th>공급가</th><th>부가세</th></tr>
-      <tr><td>기본 공임 비용</td><td>₩ ${baseCost.toLocaleString()}</td><td>₩ ${baseVAT.toLocaleString()}</td></tr>
-      <tr><td>추가 수리 비용</td><td>₩ ${extraSupply.toLocaleString()}</td><td>₩ ${extraVAT.toLocaleString()}</td></tr>
-      <tr><th>합계</th><th>₩ ${totalSupply.toLocaleString()}</th><th>₩ ${totalVAT.toLocaleString()}</th></tr>
-      <tr><th colspan="2">총 청구 금액 (부가세 포함)</th><th>₩ ${totalCost.toLocaleString()}</th></tr>
-    </table>
+<table>
+  <tr>
+    <th>항목</th>
+    <th>공급가</th>
+    <th>부가세</th>
+  </tr>
+  <tr>
+    <td>기본 공임 비용</td>
+    <td>₩ ${baseCost.toLocaleString()}</td>
+    <td>₩ ${baseVAT.toLocaleString()}</td>
+  </tr>
+  <tr>
+    <td>배송비</td>
+    <td>₩ ${shippingSupply.toLocaleString()}</td>
+    <td>₩ ${shippingVAT.toLocaleString()}</td>
+  </tr>
+  <tr>
+    <td>추가 수리 비용</td>
+    <td>₩ ${extraSupply.toLocaleString()}</td>
+    <td>₩ ${extraVAT.toLocaleString()}</td>
+  </tr>
+  <tr>
+    <th>합계</th>
+    <th>₩ ${totalSupply.toLocaleString()}</th>
+    <th>₩ ${totalVAT.toLocaleString()}</th>
+  </tr>
+  <tr>
+    <th colspan="2">총 청구 금액 (부가세 포함)</th>
+    <th>₩ ${totalCost.toLocaleString()}</th>
+  </tr>
+</table>
 
     <div class="section-title">입금 계좌 정보</div>
     <table>
