@@ -378,14 +378,14 @@ popup.document.write(`
     <td>₩ ${baseVAT.toLocaleString()}</td>
   </tr>
   <tr>
+    <td>수리 비용</td>
+    <td>₩ ${extraSupply.toLocaleString()}</td>
+    <td>₩ ${extraVAT.toLocaleString()}</td>
+  </tr>
+  <tr>
     <td>배송비</td>
     <td>₩ ${shippingSupply.toLocaleString()}</td>
     <td>₩ ${shippingVAT.toLocaleString()}</td>
-  </tr>
-  <tr>
-    <td>추가 수리 비용</td>
-    <td>₩ ${extraSupply.toLocaleString()}</td>
-    <td>₩ ${extraVAT.toLocaleString()}</td>
   </tr>
   <tr>
     <th>합계</th>
