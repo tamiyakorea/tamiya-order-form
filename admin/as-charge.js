@@ -198,17 +198,45 @@ document.querySelectorAll('.print-invoice').forEach(btn => {
       return;
     }
 
-    const baseTotal = 30000;
-    const baseCost = Math.round(baseTotal / 1.1); // 27273
-    const baseVAT = baseTotal - baseCost;
+    //const baseTotal = 30000;
+    //const baseCost = Math.round(baseTotal / 1.1); // 27273
+    //const baseVAT = baseTotal - baseCost;
 
-    const extraCost = Math.round(Number(data.repair_cost) - baseTotal);
-    const extraVAT = Math.round(extraCost * 0.1);
-    const extraSupply = extraCost - extraVAT;
+    //const extraCost = Math.round(Number(data.repair_cost) - baseTotal);
+    //const extraVAT = Math.round(extraCost * 0.1);
+    //const extraSupply = extraCost - extraVAT;
 
-    const totalSupply = baseCost + extraSupply;
-    const totalVAT = baseVAT + extraVAT;
-    const totalCost = totalSupply + totalVAT;
+    //const totalSupply = baseCost + extraSupply;
+    //const totalVAT = baseVAT + extraVAT;
+    //const totalCost = totalSupply + totalVAT;
+
+    // 총 청구 금액 (부가세 포함)
+const totalCost = Number(data.repair_cost);
+
+// 기본 공임 및 배송비보다 적은 금액 방지
+if (!Number.isFinite(totalCost) || totalCost < 33000) {
+  alert('총 수리비는 33,000원 이상이어야 합니다.');
+  return;
+}
+
+// 기본 공임 비용 (부가세 포함 30,000원)
+const baseTotal = 30000;
+const baseCost = Math.round(baseTotal / 1.1);
+const baseVAT = baseTotal - baseCost;
+
+// 배송비 (부가세 포함 3,000원)
+const shippingTotal = 3000;
+const shippingSupply = Math.round(shippingTotal / 1.1);
+const shippingVAT = shippingTotal - shippingSupply;
+
+// 추가 수리 비용 (부가세 포함)
+const extraCost = totalCost - baseTotal - shippingTotal;
+const extraSupply = Math.round(extraCost / 1.1);
+const extraVAT = extraCost - extraSupply;
+
+// 공급가 및 부가세 합계
+const totalSupply = baseCost + shippingSupply + extraSupply;
+const totalVAT = baseVAT + shippingVAT + extraVAT;
 
     const popup = window.open('', '_blank', 'width=800,height=1000');
     
