@@ -170,15 +170,15 @@ async function downloadExcel() {
       }
 
       rows.push({
-        영업부서: '10000',
-        출고부서: '30000',
+        영업부서: '23100',
+        출고부서: '32600',
         작성일자: today,
         거래처코드: '1040000',
         고객명: name,
         연락처: phone,
         우편번호: zip,
         주소: addr,
-        영업담당: '2022004',
+        영업담당: '2021012',
         SPEC: spec,
         ITEM: itemName,
         수량: i.qty,
